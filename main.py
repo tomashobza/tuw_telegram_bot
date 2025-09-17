@@ -14,6 +14,7 @@ from typing import List, Dict, Optional
 import os
 from dataclasses import dataclass
 import schedule
+from dotenv import load_dotenv
 
 # Configure logging
 logging.basicConfig(
@@ -260,13 +261,18 @@ class TUWienAppointmentBot:
 
 
 def main():
-    # Configuration - Set these as environment variables or modify directly
-    BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', 'YOUR_BOT_TOKEN_HERE')
-    CHAT_ID = os.getenv('TELEGRAM_CHAT_ID', 'YOUR_CHAT_ID_HERE')
+    # Load environment variables from .env file
+    load_dotenv()
     
-    if BOT_TOKEN == 'YOUR_BOT_TOKEN_HERE' or CHAT_ID == 'YOUR_CHAT_ID_HERE':
-        print("Please set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID environment variables")
-        print("Or modify the values directly in the main() function")
+    # Configuration - Load from environment variables
+    BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
+    CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
+    
+    if not BOT_TOKEN or not CHAT_ID:
+        print("❌ Error: Please set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in your .env file")
+        print("\nCreate a .env file with:")
+        print("TELEGRAM_BOT_TOKEN=your_bot_token_here")
+        print("TELEGRAM_CHAT_ID=your_chat_id_here")
         return
     
     bot = TUWienAppointmentBot(BOT_TOKEN, CHAT_ID)
